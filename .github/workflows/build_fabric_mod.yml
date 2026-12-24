@@ -1,0 +1,76 @@
+name: Build Fabric Mod
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-fabric-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6.5.0
+        with:
+          gradle-version: '9.4.1'
+
+      - name: Build jar and sources jar
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew build --no-daemon --stacktrace 2>&1 | tee build.log
+          else
+            echo "gradlew not found — falling back to setup-gradle's Gradle 9.4.1"
+            gradle build --no-daemon --stacktrace 2>&1 | tee build.log
+          fi
+
+      - name: Stage release artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/main dist/sources
+          find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-dev.jar' ! -name '*-sources.jar' -exec cp {} dist/main/ \;
+          find build/libs -maxdepth 1 -type f -name '*-sources.jar' -exec cp {} dist/sources/ \;
+          ls -la dist/main dist/sources
+
+      - name: Upload main mod jar
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: easyredstone-mod-jar
+          path: dist/main/*.jar
+          if-no-files-found: error
+
+      - name: Upload sources jar
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: easyredstone-sources-jar
+          path: dist/sources/*.jar
+          if-no-files-found: error
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: easyredstone-build-log
+          path: build.log
+          if-no-files-found: ignore

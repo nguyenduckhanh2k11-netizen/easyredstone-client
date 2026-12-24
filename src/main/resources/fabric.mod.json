@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "easyredstone",
+  "version": "${version}",
+  "name": "Easy Redstone",
+  "description": "Clean-room Fabric client mod for fast redstone placement bypass, optional Litematica schematic helpers, rotation spoofing, safety profiles, and a lightweight 5-tab ClickGUI.",
+  "authors": [
+    "PilinHead (original concept v1.1.2)",
+    "Clean Rewrite Maintainer"
+  ],
+  "contact": {},
+  "license": "CC0-1.0",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "net.easyredstone.EasyRedstoneClient"
+    ],
+    "modmenu": [
+      "net.easyredstone.compat.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "easyredstone.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": ">=1.21.11 <1.22",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "litematica": "*",
+    "modmenu": "*"
+  }
+}

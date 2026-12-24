@@ -1,0 +1,32 @@
+# Gradle / build outputs
+.gradle/
+build/
+run/
+out/
+bin/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE metadata
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+_decompiled_*/
+
+# Secrets & sensitive data
+.env
+.env.*
+*secret*
+*token*
+*.skvault
+.release_secret.json
+.release_state.json

@@ -1,0 +1,9 @@
+CC0 1.0 Universal (Creative Commons Zero v1.0)
+
+Note:
+- The original Easy Redstone (v1.1.2) metadata declared "CC0-1.0" with a short
+  stub license file ("CC0-1.0 License").
+- This repository is a clean-room behavioral rewrite built from specification
+  only (no decompiled source files copied).
+- Official full CC0-1.0 legal deed:
+  https://creativecommons.org/publicdomain/zero/1.0/legalcode
